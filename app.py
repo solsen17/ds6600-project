@@ -2,7 +2,7 @@ import dash
 from dash import Dash, html
 import dash_bootstrap_components as dbc
 
-# Connect to the deployed NEON DB completed in dbhelp.py
+# Connect to the deployed NEON DB completed in apphelp.py
 
 # Add a custom style sheet to control how the dashboard looks
 external_stylesheets = [dbc.themes.JOURNAL]
