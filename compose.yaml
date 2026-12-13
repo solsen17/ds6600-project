@@ -2,16 +2,6 @@
 # provides its own database connection.
 
 services:
-  app:
-    image: olstephen17/ds6600proj
-    env_file: 
-      - .env
-    ports:
-      - "8050:8050"
-    volumes:
-      - .:/ds6600-project
-    networks:
-      - dbnetwork
 
   postgres:
     image: postgres:18.6

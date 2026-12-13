@@ -10,3 +10,8 @@
 - data: https://sportstats.one/de/event/2499/leaderboard/128414
 - might be good data for locations: https://www.trifind.com/re_719703/2023Ironman703VirginiaBlueRidge
 
+
+## 3NF
+- series and event_type could be dependent, but there's NAs in series, so we don't make a table
+
+## 
