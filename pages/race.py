@@ -1,5 +1,6 @@
 import dash
 from dash import html, dcc, callback, Input, Output
+import dash_bootstrap_components as dbc
 
 from dbhelp import query
 
@@ -27,7 +28,7 @@ layout = html.Div(
         dcc.Link(" <- Home", href="/"),
         html.H2("View a Race"),
         dcc.Dropdown(
-            id = "race-event-dd",
+            id = "race-type-dd",
             options = dropdown_options,
             placeholder = "1. Choose a race type"
         ),
@@ -41,8 +42,12 @@ layout = html.Div(
             placeholder = "3. Choose an event",
             disabled = True
         ),
-        html.Div(
-            id = "race-output"
+        dbc.Spinner(
+            html.Div(id="race-output"),
+            color="primary",     
+            type="border",       
+            size="sm",
+            delay_show=300
         )
     ]
 )
@@ -52,7 +57,7 @@ layout = html.Div(
 ## Step 1: Type selected, fill in years for that type
 @callback(
     Output(component_id = "race-year-dd", component_property = "options"),
-    Output(component_id = "race-year-dd", component_propery = "value"),
+    Output(component_id = "race-year-dd", component_property = "value"),
     Output(component_id = "race-year-dd", component_property = "disabled"),
     Input(component_id = "race-type-dd", component_property = "value")
 )
@@ -67,7 +72,7 @@ def update_years(event_type):
 ## Step 2: Type and Year selected, fill in events
 @callback(
     Output(component_id = "race-event-dd", component_property = "options"),
-    Output(component_id = "race-event-dd", component_propery = "value"),
+    Output(component_id = "race-event-dd", component_property = "value"),
     Output(component_id = "race-event-dd", component_property = "disabled"),
     Input(component_id = "race-type-dd", component_property = "value"),
     Input(component_id = "race-year-dd", component_property = "value")
@@ -93,7 +98,7 @@ def show_race(event_id):
         sql = """
                 SELECT *
                 FROM results
-                WHERE event_id = :eid"
+                WHERE event_id = :eid
         """,
         params={"eid": event_id}
     )

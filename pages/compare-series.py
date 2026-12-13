@@ -3,7 +3,7 @@ from dash import html, dcc, callback, Input, Output
 
 from dbhelp import query
 
-dash.register_page(__name__, path="/race", name="Compare a Series")
+dash.register_page(__name__, path="/compare-series", name="Compare a Series")
 
 layout = html.Div(
     [

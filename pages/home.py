@@ -7,7 +7,7 @@ dash.register_page(__name__, path="/", name="Home")
 # Populate the Homepage layout
 layout = dbc.Container(
     [
-        html.H1('Welcome to IRONMAN Database (IMDB)', className = "mt-4"),
+        html.H1('Welcome to the IRONMAN Database (IMDB)', className = "mt-4"),
         html.Hr(),
         dbc.ListGroup(
             [
@@ -25,13 +25,13 @@ layout = dbc.Container(
                 ),
                 dbc.ListGroupItem(
                     [
-                        html.H5("Compare a Series", className = "mb-1"),
+                        html.H5("Compare all Races of a Series", className = "mb-1"),
                         html.Small("Compare results distrubutions within a whole event series")
                     ], href="/compare-series", action = True
                 ),
                 dbc.ListGroupItem(
                     [
-                        html.H5("How fast am I really?", className = "mb-1"),
+                        html.H5("How ast am I really?", className = "mb-1"),
                         html.Small("Compare your finish time against all results in the database")
                     ], href="/how-fast", action = True
                 ),

@@ -1,5 +1,5 @@
 import dash
-from dash import Dash
+from dash import Dash, html
 import dash_bootstrap_components as dbc
 
 # Connect to the deployed NEON DB completed in dbhelp.py
@@ -8,8 +8,11 @@ import dash_bootstrap_components as dbc
 external_stylesheets = [dbc.themes.JOURNAL]
 
 # Define the Dash app as a Python variable
-app = Dash(__name__, use_pages=True, external_stylesheets=external_stylesheets)
+app = Dash(__name__, use_pages=True, external_stylesheets=external_stylesheets,
+           suppress_callback_exceptions=True)
 server = app.server
+
+app.layout = html.Div([dash.page_container])
 
 # Run the dashboard
 if __name__=='__main__':
