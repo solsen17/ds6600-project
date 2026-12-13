@@ -13,6 +13,7 @@ data/processed/*
 !data/processed/.gitkeep
 data/archived/*
 !data/archived/.gitkeep
+*.dump
 
 # data/sample/ IS committed on purpose -- the tests run against it.
 
