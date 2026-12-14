@@ -109,9 +109,9 @@ data/sample/                    (template) small sample for tests to run against
 docs/imdb.dbml                  database documentation artifact from data pipeline
 notebooks/                      exploratory and development notebooks
 tests/, .github/workflows/      (template) validation checks and unit tests
-.env.example                    every variable the project needs, with placeholder values                        
+.env.example                    every variable the project needs, with placeholder values
+Dockerfile, compoase.yaml       sample files for local testing
 ```
-
 **`data/*` deliberately not committed** for data size. Data can be obtained from sources or upon request.
 
 ## Limitations
