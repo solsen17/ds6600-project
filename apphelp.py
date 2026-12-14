@@ -12,11 +12,11 @@ from dash import html
 dotenv.load_dotenv() # not required for use on Render
 
 # NEON Database Environment Variables
-NEON_DATABASE_URL_UNPOOLED = os.getenv('NEON_DATABASE_URL_UNPOOLED')
-if NEON_DATABASE_URL_UNPOOLED is None:
-    raise RuntimeError("NEON_DATABASE_URL_UNPOOLED is not set")
-NEON_DATABASE_URL_UNPOOLED = NEON_DATABASE_URL_UNPOOLED.replace('postgresql://', 'postgresql+psycopg://')
-engine = create_engine(NEON_DATABASE_URL_UNPOOLED, pool_pre_ping=True)
+NEON_DATABASE_URL_POOLED = os.getenv('NEON_DATABASE_URL_POOLED')
+if NEON_DATABASE_URL_POOLED is None:
+    raise RuntimeError("NEON_DATABASE_URL_POOLED is not set")
+NEON_DATABASE_URL_POOLED = NEON_DATABASE_URL_POOLED.replace('postgresql://', 'postgresql+psycopg://')
+engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 
 # Shared Pages Environment Variables
 TYPE_LABELS = {"im": "IRONMAN", "im703": "IRONMAN 70.3"}
