@@ -12,10 +12,6 @@ app = Dash(__name__, use_pages=True, external_stylesheets=external_stylesheets,
            suppress_callback_exceptions=True)
 server = app.server
 
-import dash
-from dash import Dash, html
-import dash_bootstrap_components as dbc
-
 ...
 
 app.layout = html.Div([
@@ -23,10 +19,16 @@ app.layout = html.Div([
     html.Footer(dbc.Container([
         html.Hr(),
         html.Small([
-            "Data: IRONMAN race results (SOURCE), race locations (SOURCE), "
-            "weather from ", html.A("Open-Meteo", href="https://open-meteo.com/", target="_blank"),
+            "Data: IRONMAN results from ",
+            html.A("Seffrin et al., Zenodo v4", href="https://doi.org/10.5281/zenodo.19284673", target="_blank"),
+            " (CC BY 4.0); event metadata from ",
+            html.A("Nova-O2/ironman-data", href="https://github.com/Nova-O2/ironman-data", target="_blank"),
+            "; race locations by ",
+            html.A("Michael Driscoll", href="https://github.com/driscoll42", target="_blank"),
+            ", used with permission; weather from ",
+            html.A("Open-Meteo", href="https://open-meteo.com/", target="_blank"),
             " (CC BY 4.0). ",
-            html.A("Code on GitHub", href="YOUR_REPO_URL", target="_blank"), ". ",
+            html.A("Code on GitHub", href="https://github.com/solsen17/ds6600-project", target="_blank"), ".",
             html.Br(),
             "Hosted on free tiers: after a period of inactivity, the first load can take up to "
             "a minute while the app and database wake up.",
