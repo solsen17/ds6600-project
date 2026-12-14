@@ -1,0 +1,69 @@
+Table results {
+  bib int [pk]
+  country varchar
+  age_group varchar
+  event_id varchar [pk]
+  swim_sec float
+  t1_sec float
+  bike_sec float
+  t2_sec float
+  run_sec float
+  overall_sec float
+  finish_status varchar
+  rank_overall float
+  rank_gender float
+  rank_group float
+  swim_rank float
+  bike_rank float
+  run_rank float
+  awa_points float
+  swim_distance_km float
+  bike_distance_km float
+  run_distance_km float
+}
+
+Table events {
+  event_id varchar [pk]
+  event_name varchar
+  series varchar
+  event_type varchar
+  event_year int
+  event_date date
+  location varchar
+  source varchar
+}
+
+Table locations {
+  location varchar [pk]
+  latitude float
+  longitude float
+  timezone varchar
+}
+
+Table weather {
+  temperature_2m_mean float
+  temperature_2m_max float
+  temperature_2m_min float
+  apparent_temperature_mean float
+  apparent_temperature_max float
+  apparent_temperature_min float
+  wind_speed_10m_max float
+  wind_gusts_10m_max float
+  sunrise datetime
+  sunset datetime
+  precipitation_sum float
+  precipitation_hours float
+  cloud_cover_mean float
+  relative_humidity_2m_mean float
+  relative_humidity_2m_max float
+  relative_humidity_2m_min float
+  wind_gusts_10m_mean float
+  wind_speed_10m_mean float
+  location varchar [pk]
+  event_date date [pk]
+}
+
+Ref: events.event_id < results.event_id
+Ref: events.(location, event_date) > weather.(location, event_date)
+Ref: weather.location > locations.location
+Ref: locations.location < events.location
