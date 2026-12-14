@@ -1,5 +1,5 @@
 import dash
-from dash import dcc, html
+from dash import html
 import dash_bootstrap_components as dbc
 
 dash.register_page(__name__, path="/", name="Home")
@@ -7,10 +7,16 @@ dash.register_page(__name__, path="/", name="Home")
 # Populate the Homepage layout
 layout = dbc.Container(
     [
-        html.H1('Welcome to the IRONMAN Database (IMDB)', className = "mt-4"),
+        html.H1('Welcome to the IRONMAN Results Explorer Dashboard', className = "mt-4"),
         html.Hr(),
         dbc.ListGroup(
             [
+                dbc.ListGroupItem(
+                    [
+                        html.H5("How fast am I really?", className = "mb-1"),
+                        html.Small("Compare your finish time against all results in the database")
+                    ], href="/how-fast", action = True
+                ),
                 dbc.ListGroupItem(
                     [
                         html.H5("View a Race", className = "mb-1"),
@@ -25,15 +31,9 @@ layout = dbc.Container(
                 ),
                 dbc.ListGroupItem(
                     [
-                        html.H5("Compare a Series", className = "mb-1"),
-                        html.Small("Coming soon: compare results distributions within a whole event series")
+                        html.H5("Compare all Races of a Series", className = "mb-1"),
+                        html.Small("Coming soon: compare results distributions within an event series")
                     ], disabled = True
-                ),
-                dbc.ListGroupItem(
-                    [
-                        html.H5("How fast am I really?", className = "mb-1"),
-                        html.Small("Compare your finish time against all results in the database")
-                    ], href="/how-fast", action = True
                 ),
                 dbc.ListGroupItem("Research corner: coming soon...", disabled = True)
             ]
