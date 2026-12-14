@@ -4,19 +4,22 @@
 credentials.json
 
 # Raw and derived data.
-# data/raw/ is ignored by default: it is often large, and many licenses
-# do not permit redistribution. If your raw data is small and its license
-# allows it, delete the line below and commit it -- that is better.
+# data/raw/ is ignored: it is large in this project
 data/raw/*
 !data/raw/.gitkeep
+# data/processed is ignored: it is also large
 data/processed/*
 !data/processed/.gitkeep
+# data/archived is ignored: these are working files not needed
+# for reproduction
 data/archived/*
 !data/archived/.gitkeep
+# data/scratch is ignored: these are also working files not
+# needed for reproduction, only for local testing
 data/scratch/*
 !data/scratch/.gitkeep
+# the dump is a large file for loading data to NEON
 *.dump
-
 # data/sample/ IS committed on purpose -- the tests run against it.
 
 # Caches
@@ -38,3 +41,4 @@ Thumbs.db
 
 # Personal notes not included
 notes/*
+papers/*
