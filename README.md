@@ -105,6 +105,7 @@ What this data doesn't cover, what your entity matching probably missed, which n
 
 I used Claude Desktop and Claude Code throughout the project. All written items of the README, database documentation, and associted report for course submission are my own writing, revised by AI for readibility and language. In support of the writing, I asked AI to review all of my notes, rubrics, and submissions throughout the semester to consolidate relevant information in an outline for the final documentation.
 During development, I used AI for ideation and data source research, for development and revision of code, and for review of the database structure. Specifically in creation of the dashboard, I provided mock-up designs and course examples to generate the dashboard pages with Claude Code. Those commits are tagged with `Assisted-by: Claude Code`.
+As mentioned in the [Data sources](https://github.com/solsen17/ds6600-project#data-sources) section, the `locations` data used to enhance the `events` table was provided by [Michael Driscoll](https://github.com/driscoll42), who originally built [IronmanMap](https://github.com/driscoll42/miscProjects/tree/master/IronmanMap). He worked with Gemini Deep Research and Codex to update the location map snapshot to cover the full history of races. Locations have been spot checked for validation, but inconsistencies may remain.
 
 ## License
 
