@@ -24,6 +24,8 @@ engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 
 # Shared Pages Environment Variables
 TYPE_LABELS = {"im": "IRONMAN", "im703": "IRONMAN 70.3"}
+TYPE_CODES = {label: code for code, label in TYPE_LABELS.items()}   # "IRONMAN" -> "im"
+EXCLUDED_EVENTS = "5150|aquabike|aquathlon|sprint|olympic"   # non-standard distances
 CUTOFF_SEC = {"IRONMAN": 17 * 3600, "IRONMAN 70.3": int(8.5 * 3600)}  # standard course cutoffs
 LEGS = {"swim_sec": "swim", "bike_sec": "bike", "run_sec": "run"}
 
@@ -130,6 +132,61 @@ def cancelled_legs(finishers):
     """Legs with no time for >80% of finishers -> that leg was likely cancelled."""
     return [leg for col, leg in LEGS.items()
             if (finishers[col].fillna(0) == 0).mean() > 0.8]
+
+@lru_cache(maxsize=64)
+def get_pool_counts(event_type, gender=None, age_group=None):
+    """Finishers per minute of finish time, across all clean races of one type.
+    event_type is the database code ('im' or 'im703'). Postgres does the counting."""
+    extra, params = "", {"etype": event_type, "excluded": EXCLUDED_EVENTS}
+    if gender is not None:
+        extra += " AND LEFT(r.age_group, 1) = :gender"
+        params["gender"] = gender
+    if age_group is not None:
+        extra += " AND r.age_group = :age_group"
+        params["age_group"] = age_group
+
+    counts = query(f"""
+        WITH cancelled AS (           -- events where a whole leg has no times
+            SELECT event_id
+            FROM results
+            WHERE finish_status = 'FIN' AND overall_sec > 0
+            GROUP BY event_id
+            HAVING AVG(CASE WHEN COALESCE(swim_sec, 0) = 0 THEN 1 ELSE 0 END) > 0.8
+                OR AVG(CASE WHEN COALESCE(bike_sec, 0) = 0 THEN 1 ELSE 0 END) > 0.8
+                OR AVG(CASE WHEN COALESCE(run_sec,  0) = 0 THEN 1 ELSE 0 END) > 0.8
+        )
+        SELECT FLOOR(r.overall_sec / 60) * 60 AS minute, COUNT(*) AS n
+        FROM results AS r
+        JOIN events AS e ON e.event_id = r.event_id
+        WHERE e.event_type = :etype
+          AND r.finish_status = 'FIN'
+          AND r.overall_sec > 0
+          AND COALESCE(r.age_group, '') NOT IN ('RELAY', 'TEAM')
+          AND e.event_name !~* :excluded
+          AND r.event_id NOT IN (SELECT event_id FROM cancelled)
+          {extra}
+        GROUP BY minute
+        ORDER BY minute
+    """, params)
+    counts["minute"] = counts["minute"].astype(int)
+    return counts
+
+def pool_curve(counts):
+    """Per-minute counts -> smoothed % of finishers per hour at each minute."""
+    full = (counts.set_index("minute")["n"]
+            .reindex(range(counts["minute"].min(), counts["minute"].max() + 60, 60), fill_value=0))
+    per_hour = full / full.sum() * 60 * 100
+    smooth = per_hour.rolling(15, center=True, min_periods=1).mean()
+    return smooth.index.to_numpy(), smooth.to_numpy()
+
+def pool_percentile(counts, sec):
+    """% of the pool slower than sec, from per-minute counts
+    (assumes finishers are spread evenly within a minute)."""
+    minute = (sec // 60) * 60
+    slower = counts.loc[counts["minute"] > minute, "n"].sum()
+    in_minute = counts.loc[counts["minute"] == minute, "n"].sum()
+    slower += in_minute * (1 - (sec - minute) / 60)   # the part of your minute that was slower
+    return slower / counts["n"].sum() * 100
 
 def density(seconds, grid):
     """Smoothed curve (KDE) of finish times: % of finishers per hour at each grid time."""
