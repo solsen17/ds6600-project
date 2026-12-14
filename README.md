@@ -88,7 +88,7 @@ python flow.py
 
 This writes the 4 processed CSVs as output tables to `data/processed/`, while also writing out `data/raw/weather.parquet` along the way. It also creates the `imdb` artifacts of `docs/imdb.dbml` and `imdb.dump`, and builds the local database and the Neon database.
 
-A full run takes around 20-30 minutes, primarily due to the collection of the weather data.
+A full run takes around 15-20 minutes when the weather data is cached from a prior pull. The run may take 20-30 minutes if the weather data is being pulled for the first time.
 
 For hosting on Render, `pip install -r requirements.txt` and `gunicorn app:server` are used as settings for deploying the `app.py` file directly from this GitHub repository.
 
