@@ -26,7 +26,7 @@ De-identified dataset of 3,632,230 athlete-race records from 2,180 race-years of
 |---|---|---|---|
 | IRONMAN Results: Seffrin et al., Zenodo, v4, https://doi.org/10.5281/zenodo.19284673 (`ironman_dataset_deidentified.csv`) | Athlete-race records from 2002-2026. Includes swim, T1, bike, T2, run, and overall times in seconds. Per record finish status, age group, country, bib number, ranks, AWA points and leg distances. | CSV Download. No credentials required.  | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Event metadata: Nova-O2/ironman-data on GitHub (`all_subevents.csv` for official events, `race_metadata.csv` for CoachCox events)| Event names, dates, slugs and types which link to `event_id` in the results data | CSV Download. No credentials required. | Repsitory License is MIT — Copyright (c) 2026 Nova O2 Sports Science, underlying data is sourced from ironman.com and coachcox.co.uk. |
-| Race locations: Michael Driscoll, extension of his IronmanMap project (`Historical Ironman Race Locations (1978-2026).xlsx`)| Location data associated with races. Includes race, edition ID, season, host city, latitude, longitude, point role (host city vs course points). | Received directly from creator. | Used with permission of creator. |
+| Race locations: [Michael Driscoll](https://github.com/driscoll42), extension of his [IronmanMap](https://github.com/driscoll42/miscProjects/tree/master/IronmanMap) project (`Historical Ironman Race Locations (1978-2026).xlsx`)| Location data associated with races. Includes race, edition ID, season, host city, latitude, longitude, point role (host city vs course points). | Received directly from creator. | Used with permission of creator. |
 | Weather: Open-Meteo Historical Weather API (https://archive-api.open-meteo.com/v1/archive) | Weather data in 18 daily variables per locaiton and event date combination. Temperature and apparent temperature (°F), wind (mph), precipitation (in), cloud cover, humidity, sunrise and sunset times. | REST API. No key required. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 - The IRONMAN Results data is available at https://doi.org/10.5281/zenodo.19284673, which always resolves to the latest version. This project uses v4, which was released on October 20, 2026. The associated article is available at https://doi.org/10.3390/sci8090265. The data covers results from 2002-2026 through the release date. The de-identified dataset, with athlete names removed, is openly available a Creative Commons Attribution 4.0 International (CC BY 4.0) license.
@@ -39,11 +39,12 @@ De-identified dataset of 3,632,230 athlete-race records from 2,180 race-years of
 
 The pipeline works using a Prefect flow named `imdb-pipeline`, which is available in `flow.py`.
 
-The `flow.py` calls functions defined in `ironman.py` to complete the steps from Raw → Enhanced → Processed → Loaded → Served.
+The `flow.py` calls functions defined in `ironman.py` to complete the steps from
+Raw → Enhanced → Processed → Loaded → Served.
 
 The steps of the flow proceed as follows
 
-| Step | Method in `ironman.py` / `flow.py`, or associated file | Actions taken |
+| Step | Method in `ironman.py`, `flow.py`, or named `.py` file | Actions taken |
 |---|---|---|
 | 1 | `make_results` | Reads the raw v4 CSV data from the results source. Drops full duplicates, drops rows with all time columns null, fills missing bibs with `99999`, deduplicates on `bib`, `event_id` pairs, keeping the first row. Produces `results.csv`. |
 | 2 | `make_events_locations` | Reads events files from GitHub source, and combines them. Filtered to only events found in results. Enhances events with Host City locations from Locations data source through 3 stages of joining based on matches of normalized names and keys. Closest event date is used to resolve any duplicates, and manual changes are made to edge cases. Produces `events.csv` and `locations.csv` |
@@ -57,8 +58,6 @@ The steps of the flow proceed as follows
 A key issue resolved in step 2, `make_events_locations`, is that of entity resolution. Since there is no shared ID between the events data and the locations data provided from the sources, helper functions were defined to assist with the matching based on normalized names. The functions `normalize_race_name` and `match_key` can be found in `ironman.py`.
 
 ## Database
-
-Which engine, how many tables, and what the relationship between them is.
 
 The database is built on PostgreSQL 18.6 and hosted on a Neon free tier account. The database build is completed through the pipeline above.
 
@@ -112,11 +111,14 @@ tests/, .github/workflows/      (template) validation checks and unit tests
 .env.example                    every variable the project needs, with placeholder values
 Dockerfile, compoase.yaml       sample files for local testing
 ```
-**`data/*` deliberately not committed** for data size. Data can be obtained from sources or upon request.
+**`data/*` deliberately not committed** due to size limitations. Data can be obtained from sources or upon request.
 
 ## Limitations
 
 What this data doesn't cover, what your entity matching probably missed, which numbers a reader shouldn't lean on. Being specific here is worth real points on the final report, and it's much easier to write in October, when you've just hit the problem, than in December.
+
+
+
 
 ## Use of Generative AI
 
@@ -127,3 +129,8 @@ As mentioned in the [Data sources](https://github.com/solsen17/ds6600-project#da
 ## License
 
 Pick one, or state that the code is unlicensed and the data belongs to its original sources.
+
+This code is licensed under [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html).
+The results data from Seffrin et al. is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The weather data from Open-Meteo is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The locations data is used with the creator's permission.
