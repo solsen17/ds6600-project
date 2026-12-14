@@ -115,7 +115,7 @@ class ironman:
 
 ## results: one row per athlete per event
     def make_results(self):
-        results = pd.read_csv('data/raw/ironman_dataset_deidentified_v4.csv',
+        results = pd.read_csv('data/raw/ironman_dataset_deidentified.csv',
                               dtype={'event_id': str})
         n = len(results)
         results = results.drop_duplicates()
@@ -302,7 +302,7 @@ class ironman:
                               'event_year', 'event_date', 'location']]
 
         # source describes the event, not the result (one source per event_id)
-        source = pd.read_csv('data/raw/ironman_dataset_deidentified_v4.csv',
+        source = pd.read_csv('data/raw/ironman_dataset_deidentified.csv',
                              usecols=['event_id', 'source'], dtype={'event_id': str}).drop_duplicates()
         events = events.merge(source, on='event_id', how='left', validate='many_to_one')
 
