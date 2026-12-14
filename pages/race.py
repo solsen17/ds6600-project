@@ -6,7 +6,7 @@ import plotly.express as px
 from apphelp import (load_events, year_options, event_options,
                      get_results, split_finishers, find_bib, place_and_percentile,
                      CUTOFF_SEC, fmt_time, as_clock, empty_figure, add_marker,
-                     weather_panel)
+                     weather_panel, cancelled_legs)
 
 dash.register_page(__name__, path="/race", name="View a Race")
 
@@ -112,6 +112,8 @@ def update_histogram(event_id, bib):
     finishers, dnf = split_finishers(results)
     if finishers.empty:
         return empty_figure("No finish times are recorded for this race."), ""
+    legs = cancelled_legs(finishers)
+    note = f" ({', '.join(legs)} cancelled)" if legs else ""
 
     event = events.loc[events["event_id"] == event_id].iloc[0]
 
@@ -122,7 +124,7 @@ def update_histogram(event_id, bib):
     )
     fig.update_xaxes(title="Finish time (h:mm)", tickformat="%H:%M", hoverformat="%H:%M")
     fig.update_yaxes(title="Number of finishers")
-    fig.update_layout(title=f"{event['event_name']}: {len(finishers):,} finishers, {dnf:,} DNF",
+    fig.update_layout(title=f"{event['event_name']}: {len(finishers):,} finishers, {dnf:,} DNF{note}",
                       bargap=0.05, margin=dict(t=70))
 
     cutoff = CUTOFF_SEC.get(event["event_type"])

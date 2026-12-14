@@ -6,7 +6,8 @@ from dash import html, dcc, callback, Input, Output, State
 
 from apphelp import (load_events, year_options, event_options, empty_figure,
                      get_results, split_finishers, density, as_clock, weather_panel,
-                     find_bib, place_and_percentile, add_marker, fmt_time, time_at_percentile)
+                     find_bib, place_and_percentile, add_marker, fmt_time,
+                     time_at_percentile, cancelled_legs)
 
 dash.register_page(__name__, path="/compare-races", name="Compare Two Races")
 
@@ -183,9 +184,11 @@ def update_density(event_1, event_2, bib_1, bib_2):
     for n, eid in chosen.items():
         results = get_results(eid)
         finishers, dnf = split_finishers(results)
+        legs = cancelled_legs(finishers)
+        note = f" ({', '.join(legs)} cancelled)" if legs else ""
         name = events.loc[events["event_id"] == eid, "event_name"].iloc[0]
         title_lines.append(f"<span style='color:{RACE_COLORS[n]}'><b>Race {n}</b>: {name}: "
-                           f"{len(finishers):,} finishers, {dnf:,} DNF</span>")
+                           f"{len(finishers):,} finishers, {dnf:,} DNF{note}</span>")
         if len(finishers) > 1:   # a curve needs at least 2 times
             finishers_by_race[n] = finishers
 
@@ -242,6 +245,12 @@ def update_density(event_1, event_2, bib_1, bib_2):
                 html.Span(f"≈ {fmt_time(proj)} in Race {other} "
                           f"(about {proj_place:,} of {len(other_fin):,})",
                           style={"color": RACE_COLORS[other]}),
+            ]
+            if cancelled_legs(finishers) != cancelled_legs(other_fin):
+                parts += [
+                    html.Br(),
+                    html.Small("Courses differ (a leg was cancelled), so this isn't a like-for-like comparison.",
+                               className="text-muted fst-italic"),
             ]
 
         msgs[n] = html.Div(parts)

@@ -25,6 +25,7 @@ engine = create_engine(NEON_DATABASE_URL_POOLED, pool_pre_ping=True)
 # Shared Pages Environment Variables
 TYPE_LABELS = {"im": "IRONMAN", "im703": "IRONMAN 70.3"}
 CUTOFF_SEC = {"IRONMAN": 17 * 3600, "IRONMAN 70.3": int(8.5 * 3600)}  # standard course cutoffs
+LEGS = {"swim_sec": "swim", "bike_sec": "bike", "run_sec": "run"}
 
 # ---------- Helpers ----------
 
@@ -112,7 +113,7 @@ def get_results(event_id):
     """One query per event; typing a bib afterwards reuses the cached result.
     Treat the returned DataFrame as read-only (it's shared)."""
     df = query("""
-        SELECT bib, age_group, overall_sec, finish_status
+        SELECT bib, age_group, overall_sec, finish_status, swim_sec, bike_sec, run_sec
         FROM results
         WHERE event_id = :eid
     """, {"eid": event_id})
@@ -124,6 +125,11 @@ def split_finishers(results):
     finishers = results[(results["finish_status"] == "FIN") & (results["overall_sec"] > 0)]
     dnf = int((results["finish_status"] == "DNF").sum())
     return finishers, dnf
+
+def cancelled_legs(finishers):
+    """Legs with no time for >80% of finishers -> that leg was likely cancelled."""
+    return [leg for col, leg in LEGS.items()
+            if (finishers[col].fillna(0) == 0).mean() > 0.8]
 
 def density(seconds, grid):
     """Smoothed curve (KDE) of finish times: % of finishers per hour at each grid time."""

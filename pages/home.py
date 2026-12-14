@@ -25,9 +25,9 @@ layout = dbc.Container(
                 ),
                 dbc.ListGroupItem(
                     [
-                        html.H5("Compare all Races of a Series", className = "mb-1"),
-                        html.Small("Compare results distrubutions within a whole event series")
-                    ], href="/compare-series", action = True
+                        html.H5("Compare a Series", className = "mb-1"),
+                        html.Small("Coming soon: compare results distributions within a whole event series")
+                    ], disabled = True
                 ),
                 dbc.ListGroupItem(
                     [
