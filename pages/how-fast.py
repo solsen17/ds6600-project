@@ -10,7 +10,7 @@ from apphelp import (load_events, year_options, event_options, empty_figure,
                      get_results, split_finishers, find_bib, place_and_percentile,
                      cancelled_legs, get_pool_counts, pool_curve, pool_percentile)
 
-dash.register_page(__name__, path="/how-fast", name="How fast am I really?")
+dash.register_page(__name__, path="/how-fast", name="My mom thinks I'm fast")
 
 # ---------- Data loaded once at startup (for the dropdowns) ----------
 events = load_events()
@@ -23,7 +23,7 @@ layout = dbc.Container([
 
     dbc.Row(dbc.Col([
         dcc.Link("← Home", href="/"),
-        html.H2("How fast am I really?", className="mt-2"),
+        html.H2("My mom thinks I'm fast", className="mt-2"),
     ]), className="mt-3 mb-3"),
 
     dbc.Row([
