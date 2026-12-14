@@ -65,7 +65,7 @@ The database is built on PostgreSQL 18.6 and hosted on a Neon free tier account.
 **Documentation:** [IRONMAN Database (IMDB)](https://dbdocs.io/wft5tvvirginiaedu/IMDB)
 
 The documentation highlights the 4 tables and relationship between them.
-- `results`: All results data from the IRONMAN Database results dump. Primary key is (`bib`, `event_id`).
+- `results`: All results data from the IRONMAN Database results Seffrin et al. dataset. Primary key is (`bib`, `event_id`).
 - `events`: All unique events from the `results`, enhanced by the locations data provided. One event has many results. Primary key is `event_id`. 
 - `locations`: All unique locations for `events`. One location has many events. Primary key is `location`.
 - `weather`: Weather data for all `location`, `event_date` pairs. Each event links to one weather row on (`event_date`, `location`). Primary key is (`event_date`, `location`).
