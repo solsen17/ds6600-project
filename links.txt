@@ -1,0 +1,8 @@
+Name: Stephen Olsen
+Project title: The IRONMAN Results Explorer Dashboard powered by IMDB (IRONMAN Database)
+ 
+Dashboard (Render): https://ironman-results-explorer.onrender.com/
+Repository (GitHub): https://github.com/solsen17/ds6600-project
+Database documentation: https://dbdocs.io/wft5tvvirginiaedu/IMDB
+ 
+Gen AI statement is located: In the README.md file on GitHub, under "Use of Generative AI" (https://github.com/solsen17/ds6600-project#use-of-generative-ai) 

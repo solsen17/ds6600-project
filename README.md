@@ -1,8 +1,8 @@
-# [Your Project Title]
-
-> Replace this whole file as you go. The headings are the ones I'll look for when grading, and they're roughly the ones *Data in Brief* asks for, so filling them in during the semester means your final report is half-written by December.
+# IRONMAN Results Explorer, powered by IMDB (IRONMAN Database)
 
 One or two sentences: what data this pipeline collects, and what the dashboard lets someone see.
+
+The pipeline contained in this repository constructs the IRONMAN Database (IMDB) and then builds the IRONMAN Results Explorer Dashboard for athletes to explore their finish times relative to the population and other races. All data sources, links, and scripts for reproduction are below.
 
 **Live dashboard:** [Ironman Results Explorer](https://ironman-results-explorer.onrender.com)
 
@@ -10,7 +10,16 @@ One or two sentences: what data this pipeline collects, and what the dashboard l
 
 ## What this project does
 
-A paragraph. What question motivated it, what data you collect, and what a visitor to the dashboard can find out. Write this for someone who has never heard of your topic.
+As an IRONMAN athlete, I've wondered how my race experience and specifically my time may have been different if I had picked a different race or a different year. The race I completed was IRONMAN Chattanooga 2025, and it was hot (feels like 83°F), with no cloud cover (1% to be exact, [check out the dashboard](https://ironman-results-explorer.onrender.com/race)), but it's a down river swim, and that's part of the reason I chose it. So what if I had raced in 2024? Or I had raced IRONMAN Maryland instead?
+
+These are the kind of questions that the dashboard seeks to help users answer. Athletes can explore 
+1. Their own times against the full population on the "How fast am I really?" page (inspired by [RunRepeat](https://runrepeat.com/how-do-you-masure-up-the-runners-percentile-calculator)).
+2. Their own times in the distrubition of a specific race, enhanced with weather information for that race on the "View a Race" page.
+3. Their own times aligned to the distribution of another race, also enhanced with comparative weather information on the "Compare Two Races" page.
+
+In the future, the "Compare all Races of a Series" will contain results distributions for a whole series, so that athletes can compare the race from their year to the all races from that series across years, with relative average weather statistics.
+
+Hopefully, the "Research Corner" will be used to explore additional interesting questions more in depth, additional data sources for Course Profiles and enhancing information will be added, and general refinements will be completed in response to user feedback.
 
 ## Data sources
 
@@ -41,19 +50,21 @@ Rename these however you like — just make sure the README matches what's actua
 
 Which engine, how many tables, and what the relationship between them is.
 
-**Documentation:** [your dbdocs.io or GitHub Pages URL]
+The database is built on PostgreSQL 18.6 and hosted on a NEON free tier account. The database build is completed through the pipeline above.
+
+**Documentation:** [IRONMAN Database (IMDB)](https://dbdocs.io/wft5tvvirginiaedu/IMDB)
+
+The documentation highlights the 4 tables and relationship between them.
+- `results`: All results data from the IRONMAN Database results dump.
+- `events`: All unique events from the `results`, enhanced by the locations data provided.
+- `locations`: All unique locations for `events`.
+- `weather`: Weather data for all location - event_date pairs.
 
 ## Running this yourself
 
 ### What you need
 
-Credentials for the sources listed above. Copy `.env.example` to `.env` and fill in your own values:
-
-```
-cp .env.example .env
-```
-
-Never commit `.env` — it's already in `.gitignore`. If you accidentally commit a real key, tell Prof. Kropko so it can be rotated. That's the actual fix; deleting the line doesn't remove it from the history.
+The `.env.example` contains an example of all relevant credentials you need to create in order to reproduce this. You can copy `.env.example` to `.env` and fill in your own values. The `.env` should always be included in your `.gitignore` file, so that it will not be committed accidentally.
 
 ### Running it
 
@@ -90,9 +101,10 @@ docs/              database documentation, notes
 
 What this data doesn't cover, what your entity matching probably missed, which numbers a reader shouldn't lean on. Being specific here is worth real points on the final report, and it's much easier to write in October, when you've just hit the problem, than in December.
 
-## Use of generative AI
+## Use of Generative AI
 
-Required with the final submission, for both text and code. "I did not use generative AI" is a fine statement if it's true. AI-assisted commits should carry an `Assisted-by:` trailer.
+I used Claude Desktop and Claude Code throughout the project. All written items of the README, database documentation, and associted report for course submission are my own writing, revised by AI for readibility and language. In support of the writing, I asked AI to review all of my notes, rubrics, and submissions throughout the semester to consolidate relevant information in an outline for the final documentation.
+During development, I used AI for ideation and data source research, for development and revision of code, and for review of the database structure. Specifically in creation of the dashboard, I provided mock-up designs and course examples to generate the dashboard pages with Claude Code. Those commits are tagged with `Assisted-by: Claude Code`.
 
 ## License
 
