@@ -90,7 +90,7 @@ This writes the 4 processed CSVs as output tables to `data/processed/`, while al
 
 A full run takes around 15-20 minutes when the weather data is cached from a prior pull. The run may take 20-30 minutes if the weather data is being pulled for the first time.
 
-For hosting on Render, `pip install -r requirements.txt` and `gunicorn app:server` are used as settings for deploying the `app.py` file directly from this GitHub repository.
+For hosting on Render, `pip install -r requirements.txt` and `gunicorn app:server --threads 4` are used as settings for deploying the `app.py` file directly from this GitHub repository.
 
 ### Running the tests
 

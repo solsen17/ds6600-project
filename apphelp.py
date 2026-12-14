@@ -27,6 +27,7 @@ TYPE_LABELS = {"im": "IRONMAN", "im703": "IRONMAN 70.3"}
 TYPE_CODES = {label: code for code, label in TYPE_LABELS.items()}   # "IRONMAN" -> "im"
 EXCLUDED_EVENTS = "5150|aquabike|aquathlon|sprint|olympic"   # non-standard distances
 CUTOFF_SEC = {"IRONMAN": 17 * 3600, "IRONMAN 70.3": int(8.5 * 3600)}  # standard course cutoffs
+POOL_RANGE_SEC = {"im": (7 * 3600, 17 * 3600), "im703": (3 * 3600, int(8.5 * 3600))}  # realistic finish window
 LEGS = {"swim_sec": "swim", "bike_sec": "bike", "run_sec": "run"}
 
 # ---------- Helpers ----------
@@ -137,7 +138,8 @@ def cancelled_legs(finishers):
 def get_pool_counts(event_type, gender=None, age_group=None):
     """Finishers per minute of finish time, across all clean races of one type.
     event_type is the database code ('im' or 'im703'). Postgres does the counting."""
-    extra, params = "", {"etype": event_type, "excluded": EXCLUDED_EVENTS}
+    lo, hi = POOL_RANGE_SEC[event_type]
+    extra, params = "", {"etype": event_type, "excluded": EXCLUDED_EVENTS, "lo": lo, "hi": hi}
     if gender is not None:
         extra += " AND LEFT(r.age_group, 1) = :gender"
         params["gender"] = gender
@@ -161,6 +163,7 @@ def get_pool_counts(event_type, gender=None, age_group=None):
         WHERE e.event_type = :etype
           AND r.finish_status = 'FIN'
           AND r.overall_sec > 0
+          AND r.overall_sec BETWEEN :lo AND :hi
           AND COALESCE(r.age_group, '') NOT IN ('RELAY', 'TEAM')
           AND e.event_name !~* :excluded
           AND r.event_id NOT IN (SELECT event_id FROM cancelled)
@@ -174,7 +177,7 @@ def get_pool_counts(event_type, gender=None, age_group=None):
 def pool_curve(counts):
     """Per-minute counts -> smoothed % of finishers per hour at each minute."""
     full = (counts.set_index("minute")["n"]
-            .reindex(range(counts["minute"].min(), counts["minute"].max() + 60, 60), fill_value=0))
+            .reindex(range(counts["minute"].min() - 3600, counts["minute"].max() + 3600 + 60, 60), fill_value=0))
     per_hour = full / full.sum() * 60 * 100
     smooth = per_hour.rolling(15, center=True, min_periods=1).mean()
     return smooth.index.to_numpy(), smooth.to_numpy()
