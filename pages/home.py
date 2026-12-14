@@ -31,7 +31,7 @@ layout = dbc.Container(
                 ),
                 dbc.ListGroupItem(
                     [
-                        html.H5("How ast am I really?", className = "mb-1"),
+                        html.H5("How fast am I really?", className = "mb-1"),
                         html.Small("Compare your finish time against all results in the database")
                     ], href="/how-fast", action = True
                 ),
