@@ -74,8 +74,8 @@ def stat(label, text):
 
 
 def clock(ts):
-    """'2019-07-28 06:25:52-04:00' -> '06:25' (local time at the race)."""
-    return "—" if pd.isna(ts) else str(ts)[11:16]
+    """Local sunrise/sunset timestamp -> '06:25'."""
+    return "—" if pd.isna(ts) else ts.strftime("%H:%M")
 
 
 @lru_cache(maxsize=32)

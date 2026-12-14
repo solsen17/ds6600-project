@@ -183,11 +183,14 @@ def update_weather(event_id):
                w.apparent_temperature_max, w.relative_humidity_2m_mean,
                w.wind_speed_10m_mean, w.wind_gusts_10m_max,
                w.precipitation_sum, w.precipitation_hours, w.cloud_cover_mean,
-               w.sunrise, w.sunset
+               (w.sunrise AT TIME ZONE l.timezone) AS sunrise,
+               (w.sunset AT TIME ZONE l.timezone) AS sunset
         FROM events AS e
         LEFT JOIN weather AS w
                ON w.location = e.location
               AND w.event_date = e.event_date
+        LEFT JOIN locations AS l
+               ON l.location = e.location
         WHERE e.event_id = :eid
     """, {"eid": event_id})
 
