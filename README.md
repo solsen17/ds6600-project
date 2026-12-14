@@ -4,7 +4,7 @@
 
 One or two sentences: what data this pipeline collects, and what the dashboard lets someone see.
 
-**Live dashboard:** [your Render URL]
+**Live dashboard:** [Ironman Results Explorer](https://ironman-results-explorer.onrender.com)
 
 ---
 
